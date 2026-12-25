@@ -1,0 +1,2765 @@
+
+
+@font-face {
+    font-family: "CastoroTitling-Regular";
+    src: url("../fonts/CastoroTitling.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Lato";
+    src: url("../fonts/Lato-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --eter-fondo: #DBCBBE;
+    --eter-marron: #59312B;
+    --eter-marron-claro: #8B5D46;
+    --eter-arena: #CBB199;
+    --eter-beige: #E5DBD0;
+    --eter-crema: #F8F1EA;
+    --eter-rosa: #E49C98;
+    --eter-verde: #DCE8D5;
+
+    --bs-body-font-family: "Lato", sans-serif;
+    --bs-body-bg: var(--eter-fondo);
+    --bs-body-color: #3D2B1F;
+    --bs-link-color-rgb: 61, 43, 31;
+    --bs-link-hover-color-rgb: 163, 123, 90;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+}
+
+body {
+    font-family: "Lato", sans-serif;
+    background: var(--eter-fondo);
+    color: #3D2B1F;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "CastoroTitling-Regular", serif;
+    font-weight: 400;
+}
+
+p {
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+img,
+picture {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+    vertical-align: middle;
+}
+
+picture {
+    display: block;
+}
+
+button,
+input,
+select {
+    font-family: "Lato", sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--eter-marron-claro);
+    outline-offset: 4px;
+}
+
+#contenedor {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+
+.eter-navbar {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    width: 90%;
+    max-width: 1180px;
+    min-height: 90px;
+    padding: 0 35px;
+
+    background: var(--eter-fondo);
+    border-radius: 45px;
+}
+
+.eter-navbar .container-fluid {
+    min-height: 90px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.eter-navbar .eter-logo {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.eter-navbar .eter-logo img {
+    display: block;
+    width: 70px;
+    height: auto;
+    max-width: 100%;
+}
+
+.eter-navbar .navbar-collapse {
+    justify-content: flex-end;
+}
+
+.eter-navbar .eter-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(8px, 2vw, 25px);
+    margin: 0;
+    padding: 0;
+}
+
+.eter-navbar .nav-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: clamp(95px, 10vw, 125px);
+    min-height: 50px;
+    padding: 5px 10px;
+
+    background: var(--eter-arena);
+    color: #FFFFFF;
+
+    border-radius: 40px;
+    font-family: "Lato", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-align: center;
+    white-space: nowrap;
+
+    transition: background .3s ease, transform .3s ease;
+}
+
+.eter-navbar .nav-link:hover,
+.eter-navbar .nav-link.active {
+    background: var(--eter-marron-claro);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.eter-navbar .navbar-toggler {
+    padding: 8px;
+    border: none;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+.eter-navbar .navbar-toggler:focus {
+    box-shadow: none;
+    outline: 2px solid var(--eter-marron-claro);
+    outline-offset: 3px;
+}
+
+.eter-navbar .navbar-toggler-icon {
+    width: 26px;
+    height: 26px;
+}
+
+
+#banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: none;
+    height: 700px;
+    margin: 0;
+
+    overflow: hidden;
+}
+
+#banner picture,
+#banner > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#banner picture img,
+#banner > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .28);
+}
+
+#texto-banner {
+    position: relative;
+    z-index: 10;
+
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+
+    color: var(--eter-beige);
+    animation: entradaIzquierda 1s ease;
+}
+
+#texto-banner h1,
+#texto-banner h2 {
+    width: 100%;
+    max-width: 650px;
+    margin-bottom: 30px;
+
+    color: var(--eter-beige);
+    font-family: "CastoroTitling-Regular", serif;
+    font-size: 72px;
+    line-height: 1.1;
+}
+
+#texto-banner p {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 45px;
+
+    color: var(--eter-beige);
+    font-family: "Lato", sans-serif;
+    font-size: 18px;
+}
+
+#texto-banner a {
+    display: inline-block;
+    padding: 18px 40px;
+
+    background: var(--eter-marron-claro);
+    color: #FFFFFF;
+
+    border-radius: 40px;
+    font-size: 15px;
+    letter-spacing: 1px;
+
+    transition: .35s ease;
+}
+
+#texto-banner a:hover {
+    background: #A37B5A;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   4. BENEFICIOS DE INICIO
+========================================================= */
+
+#beneficios {
+    position: relative;
+    z-index: 10;
+
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+
+    width: 90%;
+    margin: -100px auto 90px;
+    padding: 25px 20px;
+
+    background: rgba(218, 204, 192, .6);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .08);
+}
+
+#beneficios.row {
+    --bs-gutter-x: 1rem;
+    --bs-gutter-y: 1.5rem;
+}
+
+.beneficio {
+    text-align: center;
+}
+
+.beneficio img {
+    display: block;
+    width: 70px;
+    margin: 0 auto 20px;
+}
+
+.beneficio i {
+    display: block;
+    margin-bottom: 20px;
+    color: var(--eter-marron-claro);
+    font-size: 55px;
+}
+
+.beneficio h3 {
+    margin-bottom: 12px;
+    color: #58312A;
+}
+
+.beneficio p {
+    color: #000000;
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   5. NUESTRA COLECCIÓN — INICIO
+========================================================= */
+
+#coleccion {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    align-items: center;
+    gap: 55px;
+
+    width: 90%;
+    max-width: 1400px;
+    margin: 100px auto;
+}
+
+#texto-coleccion {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 395px;
+    padding: 30px 25px;
+
+    background: #5A513B;
+    border-radius: 28px;
+    color: var(--eter-crema);
+}
+
+#texto-coleccion h2 {
+    margin: 0 0 25px;
+    color: var(--eter-crema);
+    font-family: "CastoroTitling-Regular", serif;
+    font-size: 38px;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+}
+
+#texto-coleccion p {
+    margin: 0;
+    color: var(--eter-crema);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+#texto-coleccion > a {
+    display: inline-flex;
+    align-self: center;
+    justify-content: center;
+
+    margin-top: 25px;
+    padding: 13px 25px;
+
+    background: #E5D6C7;
+    color: var(--eter-marron);
+
+    border-radius: 35px;
+    transition: .3s ease;
+}
+
+#texto-coleccion > a:hover {
+    background: var(--eter-crema);
+    transform: translateY(-3px);
+}
+
+#productos-coleccion {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.productos-coleccion {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+    background: #E5D0BC;
+    border-radius: 24px;
+    box-shadow: 0 10px 25px rgba(89, 49, 43, .08);
+
+    transition: transform .3s ease, box-shadow .3s ease;
+    animation: entradaProductos .8s ease;
+}
+
+.productos-coleccion:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(89, 49, 43, .14);
+}
+
+.productos-coleccion > img,
+.productos-coleccion picture img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.info-producto-index {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 20px 17px 22px;
+}
+
+.categoria-index {
+    display: inline-block;
+    align-self: flex-start;
+
+    margin-bottom: 12px;
+    padding: 5px 12px;
+
+    background: var(--eter-verde);
+    color: #496342;
+
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.info-producto-index h3 {
+    margin: 0 0 15px;
+    color: var(--eter-marron);
+    font-family: "CastoroTitling-Regular", serif;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.precio-favorito-index {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid rgba(89, 49, 43, .18);
+}
+
+.precio-index {
+    margin: 0;
+    color: var(--eter-marron);
+    font-family: "Lato", sans-serif;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.productos-coleccion .btn-guardar {
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: var(--eter-marron);
+    font-size: 23px;
+    cursor: pointer;
+    transition: transform .3s ease, color .3s ease;
+}
+
+.productos-coleccion .btn-guardar:hover {
+    background: transparent;
+    color: #A37B5A;
+    transform: scale(1.15);
+}
+
+.productos-coleccion .btn-guardar.guardado {
+    background: transparent;
+    color: var(--eter-marron);
+}
+
+.ver-mas-colecciones {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.ver-mas-colecciones a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 14px 32px;
+
+    background: var(--eter-marron);
+    color: var(--eter-crema);
+
+    border-radius: 35px;
+    font-family: "Lato", sans-serif;
+    font-weight: bold;
+
+    transition: .3s ease;
+}
+
+.ver-mas-colecciones a:hover {
+    background: #A37B5A;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   6. HECHAS EN VENEZUELA — INICIO
+========================================================= */
+
+#venezuela {
+    display: grid;
+    grid-template-columns: 1.2fr .65fr 1fr;
+    grid-template-areas: "texto logo foto";
+    align-items: center;
+    gap: 30px;
+
+    position: relative;
+    width: 90%;
+    max-width: 1300px;
+    min-height: 430px;
+    margin: 80px auto;
+    padding: 40px;
+
+    background: #5A513B;
+    border-radius: 50px;
+}
+
+#venezuela #texto {
+    grid-area: texto;
+    min-width: 0;
+    color: var(--eter-beige);
+}
+
+#venezuela #texto h2 {
+    margin: 0 0 20px;
+    color: var(--eter-beige);
+    font-family: "CastoroTitling-Regular", serif;
+    font-size: 30px;
+    line-height: 1.35;
+}
+
+#venezuela #texto p {
+    margin: 0;
+    color: var(--eter-beige);
+    font-family: "Lato", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+#venezuela #imagen {
+    grid-area: logo;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#venezuela #imagen img {
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+    object-fit: contain;
+}
+
+#venezuela #foto-cafe {
+    grid-area: foto;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+#venezuela #foto-cafe img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   7. NUEVAS LLEGADAS — CARRUSEL
+========================================================= */
+
+#nuevos {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 0;
+}
+
+#titulo-nuevo {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+#titulo-nuevo h2 {
+    font-size: 45px;
+}
+
+#carrusel-nuevos {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px 55px 45px;
+    box-sizing: border-box;
+}
+
+#carrusel-nuevos .carousel-item {
+    text-align: center;
+}
+
+#carrusel-nuevos .producto-carrusel {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+#carrusel-nuevos .producto-carrusel img {
+    display: block;
+    width: 100%;
+    max-height: 500px;
+    aspect-ratio: 4 / 5;
+    margin: 0 auto 20px;
+
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+}
+
+#carrusel-nuevos .carousel-caption {
+    position: static;
+    padding: 0 0 15px;
+    color: inherit;
+}
+
+#carrusel-nuevos .carousel-caption h3 {
+    margin-bottom: 8px;
+}
+
+#carrusel-nuevos .carousel-control-prev,
+#carrusel-nuevos .carousel-control-next {
+    top: 45%;
+    width: 45px;
+    height: 45px;
+    transform: translateY(-50%);
+
+    background: var(--eter-marron);
+    border-radius: 50%;
+    opacity: .9;
+
+    transition: background .3s ease, opacity .3s ease;
+}
+
+#carrusel-nuevos .carousel-control-prev {
+    left: 0;
+}
+
+#carrusel-nuevos .carousel-control-next {
+    right: 0;
+}
+
+#carrusel-nuevos .carousel-control-prev:hover,
+#carrusel-nuevos .carousel-control-next:hover {
+    background: #A37B5A;
+    opacity: 1;
+}
+
+#carrusel-nuevos .carousel-indicators {
+    bottom: 0;
+    margin-bottom: 0;
+}
+
+#carrusel-nuevos .carousel-indicators [data-bs-target] {
+    background-color: var(--eter-marron);
+}
+
+
+/* =========================================================
+   8. LO QUE OFRECEMOS
+========================================================= */
+
+#ofrecemos {
+    width: 90%;
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 45px;
+
+    background: var(--eter-marron);
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .08);
+}
+
+#ofrecemos ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+#ofrecemos li {
+    position: relative;
+    width: 25%;
+    padding: 20px;
+
+    color: #FFFFFF;
+    font-size: 18px;
+    line-height: 1.5;
+    text-align: center;
+
+    transition: transform .4s ease;
+}
+
+#ofrecemos li::before {
+    content: "✦";
+    display: block;
+    margin-bottom: 15px;
+    color: var(--eter-rosa);
+    font-size: 28px;
+}
+
+#ofrecemos li:hover {
+    transform: translateY(-10px);
+}
+
+
+/* =========================================================
+   9. NEWSLETTER Y CONTACTO
+========================================================= */
+
+#newsletter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+
+    width: 100%;
+    max-width: none;
+    min-height: 350px;
+    padding: 80px 8%;
+
+    background: #F3E7DB;
+}
+
+
+
+#newsletter-texto h2 {
+    margin-bottom: 20px;
+    font-size: 48px;
+}
+
+#newsletter-texto p {
+    font-size: 20px;
+}
+
+#newsletter-contacto {
+    
+    padding: 40px;
+
+    background: #A37B5A;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .08);
+}
+
+#newsletter-contacto h3 {
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+#newsletter-contacto p {
+    margin-bottom: 25px;
+}
+
+#newsletter-contacto ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#newsletter-contacto a {
+    color: #000000;
+    transition: .3s ease;
+}
+
+#newsletter-contacto a:hover {
+    color: #FFFFFF;
+}
+
+#newsletter-imagen img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+}
+
+/* =========================================================
+   10. FOOTER
+========================================================= */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 50px;
+
+    width: 100%;
+    padding: 70px 8%;
+max-width: none;
+    background: var(--eter-marron);
+    color: #F8EEE5;
+}
+
+footer div {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+footer h2 {
+    margin-bottom: 15px;
+    font-size: 38px;
+}
+
+footer h3 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+footer p {
+    line-height: 1.7;
+}
+
+footer ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+}
+
+footer a {
+    color: #F8EEE5;
+    transition: .3s ease;
+}
+
+footer a:hover {
+    color: #DACCC0;
+}
+
+#redes-sociales {
+    display: flex;
+    gap: 18px;
+}
+
+#redes-sociales a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    background: #F8EEE5;
+    color: var(--eter-marron);
+    border-radius: 50%;
+    font-size: 18px;
+
+    transition: .3s ease;
+}
+
+#redes-sociales a:hover {
+    background: #DACCC0;
+    transform: translateY(-4px);
+}
+
+
+/* =========================================================
+   11. BANNER DE COLECCIONES
+========================================================= */
+
+#banner-colecciones {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 100vh;
+    min-height: 550px;
+    overflow: hidden;
+}
+
+#banner-colecciones .imagen-banner,
+#banner-colecciones .imagen-banner picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#banner-colecciones .imagen-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+#banner-colecciones .imagen-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, .35);
+}
+
+#banner-colecciones .contenido-banner {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+}
+
+#banner-colecciones h1,
+#banner-colecciones h2 {
+    width: 100%;
+    max-width: 650px;
+    margin-bottom: 30px;
+
+    color: var(--eter-beige);
+    font-family: "CastoroTitling-Regular", serif;
+    font-size: 72px;
+    line-height: 1.1;
+}
+
+#banner-colecciones p {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 45px;
+
+    color: var(--eter-beige);
+    font-family: "Lato", sans-serif;
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   12. FILTROS DE COLECCIONES
+========================================================= */
+
+.varios-filtros {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto 70px;
+    padding: 25px 40px;
+
+    background: #F4ECE3;
+    border-radius: 20px;
+}
+
+.varios-filtros p {
+    margin: 0;
+    color: var(--eter-marron);
+    font-size: 16px;
+}
+
+.varios-filtros ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.varios-filtros a {
+    color: var(--eter-marron);
+    font-size: 15px;
+}
+
+.varios-filtros strong {
+    color: #000000;
+}
+
+.varios-filtros select {
+    max-width: 100%;
+    border-color: #CBB199;
+    color: var(--eter-marron);
+}
+
+.varios-filtros select:focus {
+    border-color: var(--eter-marron-claro);
+    box-shadow: 0 0 0 .2rem rgba(163, 123, 90, .2);
+}
+
+
+/* =========================================================
+   13. GRILLA DE PRODUCTOS — COLECCIONES
+========================================================= */
+
+#colecciones {
+    width: 90%;
+    max-width: 1200px;
+    margin: 80px auto;
+    text-align: center;
+}
+
+#colecciones h2 {
+    margin-bottom: 50px;
+    color: #6B3F2A;
+    font-size: 38px;
+}
+
+.varios-productos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    width: 100%;
+}
+
+.producto {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    height: 100%;
+    min-width: 0;
+    padding: 0;
+
+    overflow: hidden;
+    background: #F8F1EA;
+    border: 1px solid #DDD8D2;
+    border-radius: 28px;
+
+    transition: transform .3s ease, box-shadow .3s ease;
+    animation: entradaProductos .8s ease;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(89, 49, 43, .10);
+}
+
+.producto picture {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+}
+
+.producto picture img,
+.producto > img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+}
+
+.producto-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 25px 28px 28px;
+}
+
+.categoria-producto {
+    display: inline-block;
+    align-self: flex-start;
+
+    margin-bottom: 14px;
+    padding: 6px 15px;
+
+    background: var(--eter-verde);
+    color: #496342;
+
+    border-radius: 30px;
+    font-family: "Lato", sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: .4px;
+}
+
+.producto-info h3 {
+    margin: 0 0 12px;
+    color: var(--eter-marron);
+    font-size: 25px;
+    text-align: left;
+}
+
+.producto-info p {
+    min-height: 55px;
+    margin: 0;
+
+    color: #3D2B1F;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.producto-precio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 25px;
+    margin-bottom: 20px;
+    padding: 22px 5px;
+
+    border-top: 1px solid #DDD8D2;
+}
+
+.precio {
+    margin: 0;
+    color: var(--eter-marron);
+    font-family: "Lato", sans-serif;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.btn-guardar {
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: var(--eter-marron);
+
+    font-size: 27px;
+    cursor: pointer;
+
+    transition: transform .3s ease, color .3s ease;
+}
+
+.btn-guardar:hover {
+    background: transparent;
+    color: #A37B5A;
+    transform: scale(1.15);
+}
+
+.btn-guardar.guardado {
+    background: transparent;
+    color: var(--eter-marron);
+}
+
+.btn-guardar:focus-visible {
+    outline: 2px solid #A37B5A;
+    outline-offset: 3px;
+}
+
+.producto-info .btn-comprar {
+    width: 100%;
+    margin-top: auto;
+}
+
+.btn-comprar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 170px;
+    padding: 13px 28px;
+
+    background: var(--eter-marron);
+    color: var(--eter-crema);
+
+    border-radius: 35px;
+    font-family: "Lato", sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: all .3s ease;
+}
+
+.btn-comprar i {
+    font-size: 19px;
+}
+
+.btn-comprar:hover {
+    background: #A37B5A;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
+}
+
+
+/* =========================================================
+   14. BENEFICIOS DE COLECCIONES
+========================================================= */
+
+#Ideas {
+    width: 90%;
+    max-width: 1300px;
+    margin: 80px auto;
+    padding: 60px 50px;
+
+    background: #DACCC0;
+    border-radius: 35px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .10);
+    text-align: center;
+}
+
+#Ideas ul {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+#Ideas li {
+    font-size: 16px;
+}
+
+#Ideas li::before {
+    content: "✦";
+    display: block;
+    margin-bottom: 15px;
+    color: var(--eter-rosa);
+    font-size: 28px;
+}
+
+
+#quienes-somos {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    min-height: 550px;
+    overflow: hidden;
+}
+
+#quienes-somos picture,
+#quienes-somos > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#quienes-somos picture img,
+#quienes-somos > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#quienes-somos::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .28);
+}
+
+.nosotros-contenido {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.nosotros-contenido h1,
+.nosotros-contenido h2 {
+    width: 100%;
+    max-width: 450px;
+    margin-bottom: 15px;
+
+    color: var(--eter-beige);
+    font-family: "CastoroTitling-Regular", serif;
+    font-size: 72px;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.nosotros-contenido p {
+    width: 100%;
+    max-width: 420px;
+
+    color: var(--eter-beige);
+    font-family: "Lato", sans-serif;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   16. HISTORIA DE ÉTER
+========================================================= */
+
+#historia .contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 70px;
+
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.historia-texto {
+    width: 58%;
+}
+
+.historia-texto h2 {
+    margin: 0 0 20px;
+    color: #58312A;
+    font-size: 48px;
+    text-transform: uppercase;
+}
+
+.historia-texto img {
+    width: 70px;
+    margin-bottom: 10px;
+}
+
+.historia-texto p {
+    color: #58312A;
+    font-family: "Lato", sans-serif;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+.historia-galeria {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 42%;
+}
+
+.historia-galeria img {
+    width: 48%;
+    height: 330px;
+    padding: 10px;
+
+    background: #F8F2EC;
+    object-fit: cover;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, .12);
+}
+
+.historia-galeria img:first-child {
+    transform: rotate(-5deg);
+}
+
+.historia-galeria img:last-child {
+    transform: rotate(2deg);
+}
+
+
+/* =========================================================
+   17. HISTORIA EXTENDIDA Y BOTÓN
+========================================================= */
+
+#historia-extendida {
+    width: 90%;
+    max-width: 1300px;
+    margin: 120px auto;
+}
+
+.historia-extendida-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 70px;
+}
+
+.historia-extendida-texto {
+    width: 55%;
+}
+
+.historia-extendida-texto h2 {
+    margin-bottom: 30px;
+    color: #58312A;
+    font-size: 45px;
+}
+
+.historia-extendida-texto p {
+    margin-bottom: 20px;
+    color: #58312A;
+    font-family: "Lato", sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.historia-extendida-imagen {
+    width: 40%;
+}
+
+.historia-extendida-imagen img {
+    width: 100%;
+    height: 650px;
+    object-fit: cover;
+    border-radius: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .12);
+}
+
+#btn-historia {
+    margin-top: 20px;
+    padding: 12px 28px;
+
+    background: var(--eter-marron);
+    color: var(--eter-crema);
+
+    border: none;
+    border-radius: 30px;
+    font-family: "Lato", sans-serif;
+    cursor: pointer;
+
+    transition: background-color .3s ease, transform .3s ease;
+}
+
+#btn-historia:hover {
+    background: #A37B5A;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   18. NUESTRA ESENCIA Y VALORES
+========================================================= */
+
+#esencia {
+    width: 100%;
+    margin: 120px auto;
+    padding: 60px 5%;
+    background: #CFAD93;
+    text-align: center;
+}
+
+#esencia .titulo {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.titulo h2 {
+    margin-bottom: 15px;
+    font-size: 50px;
+}
+
+.titulo p {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+
+    font-family: "Lato", sans-serif;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+#valores {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+#valores article {
+    width: 20%;
+    text-align: center;
+}
+
+#valores h3 {
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+#valores p {
+    font-family: "Lato", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   19. HECHO EN VENEZUELA — NOSOTROS
+========================================================= */
+
+#hecho {
+    display: flex;
+    width: 90%;
+    max-width: 1300px;
+    margin: 120px auto;
+
+    background: #58312A;
+    border-radius: 40px;
+    overflow: hidden;
+}
+
+#texto-hecho {
+    width: 50%;
+    padding: 70px;
+    color: #FFFFFF;
+}
+
+#texto-hecho h2 {
+    margin-bottom: 30px;
+    font-size: 45px;
+    line-height: 1.2;
+}
+
+#texto-hecho p {
+    font-family: "Lato", sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+#texto-hecho a {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 18px 35px;
+
+    background: var(--eter-beige);
+    color: var(--eter-marron);
+
+    border-radius: 40px;
+    transition: .3s ease;
+}
+
+#texto-hecho a:hover {
+    background: var(--eter-arena);
+}
+
+#imagen-hecho {
+    width: 50%;
+    min-width: 0;
+}
+
+#imagen-hecho picture {
+    width: 100%;
+    height: 100%;
+}
+
+#imagen-hecho img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   20. FRASE DE MARCA
+========================================================= */
+
+#frase {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+
+    width: 90%;
+    max-width: 1300px;
+    margin: 120px auto;
+}
+
+.frase-texto {
+    width: 45%;
+}
+
+.frase-texto h2 {
+    font-size: 60px;
+    line-height: 1.1;
+}
+
+.frase-texto p {
+    margin-top: 30px;
+    font-family: "Lato", sans-serif;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+#frase img {
+    width: 500px;
+    height: 600px;
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   21. LO QUE NOS HACE DIFERENTES
+========================================================= */
+
+#diferentes {
+    width: 90%;
+    max-width: 1300px;
+    margin: 120px auto;
+}
+
+#diferentes > h2 {
+    margin-bottom: 60px;
+    font-size: 48px;
+    text-align: center;
+}
+
+#diferentes .cards {
+    display: flex;
+    gap: 30px;
+}
+
+#diferentes .card {
+    width: 25%;
+    min-width: 0;
+
+    overflow: hidden;
+    background: #E2CCB8;
+    border: none;
+    border-radius: 25px;
+
+    transition: transform .3s ease;
+}
+
+#diferentes .card:hover {
+    transform: translateY(-10px);
+}
+
+#diferentes .card img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+#diferentes .card h3 {
+    padding: 25px 20px 10px;
+    font-size: 22px;
+}
+
+#diferentes .card p {
+    padding: 0 20px 30px;
+    font-family: "Lato", sans-serif;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   22. BOTONES DE COMPRA EN INICIO
+========================================================= */
+
+.btn-comprar-index {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px 20px;
+
+    background: var(--eter-marron);
+    color: var(--eter-crema);
+
+    border-radius: 30px;
+    font-family: "Lato", sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: all .3s ease;
+}
+
+.btn-comprar-index:hover {
+    background: #A37B5A;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+.btn-comprar-index i {
+    transition: transform .3s ease;
+}
+
+.btn-comprar-index:hover i {
+    transform: translateX(5px);
+}
+
+
+/* =========================================================
+   23. ANIMACIONES
+========================================================= */
+
+@keyframes entradaIzquierda {
+    from {
+        opacity: 0;
+        transform: translateX(-80px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes entradaProductos {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   24. TABLET — HASTA 991 PX
+========================================================= */
+
+@media (max-width: 991px) {
+
+    /* Navbar */
+    .eter-navbar {
+        width: 90%;
+        min-height: 75px;
+        padding: 0 25px;
+        border-radius: 32px;
+    }
+
+    .eter-navbar .container-fluid {
+        min-height: 75px;
+    }
+
+    .eter-navbar .navbar-collapse {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        width: 100%;
+        padding: 18px;
+
+        background: var(--eter-fondo);
+        border-radius: 22px;
+        box-shadow: 0 5px 15px rgba(43, 25, 23, .12);
+    }
+
+    .eter-navbar .eter-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .eter-navbar .nav-link {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    /* Banner */
+    #banner {
+        height: 620px;
+    }
+
+    #texto-banner h1,
+    #texto-banner h2,
+    #banner-colecciones h1,
+    #banner-colecciones h2,
+    .nosotros-contenido h1,
+    .nosotros-contenido h2 {
+        font-size: clamp(42px, 6vw, 64px);
+    }
+
+    /* Colección en inicio */
+    #coleccion {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin: 70px auto;
+    }
+
+    #texto-coleccion {
+        min-height: 280px;
+    }
+
+    #productos-coleccion {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Venezuela */
+    #venezuela {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "texto"
+            "logo"
+            "foto";
+        gap: 25px;
+        padding: 35px;
+    }
+
+    #venezuela #imagen img {
+        width: 100px;
+    }
+
+    #venezuela #foto-cafe {
+        height: 300px;
+    }
+
+    /* Ofrecemos */
+    #ofrecemos ul {
+        flex-wrap: wrap;
+    }
+
+    #ofrecemos li {
+        width: 45%;
+    }
+
+    /* Newsletter */
+    #newsletter {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+        padding: 50px 6%;
+    }
+
+    #newsletter-texto,
+    #newsletter-contacto {
+        width: 100%;
+    }
+
+    /* Nosotros */
+    #historia .contenedor {
+        gap: 35px;
+    }
+
+    .historia-texto {
+        width: 55%;
+    }
+
+    .historia-galeria {
+        width: 45%;
+    }
+
+    .historia-galeria img {
+        height: 280px;
+    }
+
+    .historia-extendida-contenido {
+        gap: 35px;
+    }
+
+    .historia-extendida-imagen img {
+        height: 500px;
+    }
+
+    #valores {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #valores article {
+        width: 40%;
+    }
+
+    #texto-hecho {
+        padding: 45px;
+    }
+
+    .frase-texto h2 {
+        font-size: 48px;
+    }
+
+    #frase img {
+        width: 48%;
+        height: 480px;
+    }
+
+    #diferentes .cards {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #diferentes .card {
+        width: calc(50% - 15px);
+    }
+
+    /* Colecciones */
+    .varios-productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+}
+
+
+/* =========================================================
+   25. CELULARES — HASTA 767 PX
+========================================================= */
+
+@media (max-width: 767px) {
+
+    /* Navbar */
+    .eter-navbar {
+        top: 18px;
+        width: 90%;
+        min-height: 65px;
+        padding: 0 18px;
+        border-radius: 28px;
+    }
+
+    .eter-navbar .container-fluid {
+        min-height: 65px;
+    }
+
+    .eter-navbar .eter-logo img {
+        width: 55px;
+    }
+
+    /* Banner */
+    #banner {
+        height: 560px;
+    }
+
+    #texto-banner {
+        top: 45px;
+        width: 88%;
+    }
+
+    #texto-banner h1,
+    #texto-banner h2 {
+        font-size: clamp(36px, 9vw, 48px);
+        line-height: 1.15;
+    }
+
+    #texto-banner p {
+        margin-bottom: 28px;
+        font-size: 16px;
+    }
+
+    #texto-banner a {
+        padding: 14px 28px;
+    }
+
+    /* Beneficios */
+    #beneficios,
+    #beneficios.row {
+        flex-direction: column;
+        gap: 25px;
+
+        width: 90%;
+        margin: -55px auto 60px;
+        padding: 25px 20px;
+    }
+
+    /* Colección en inicio */
+    #coleccion {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 25px;
+
+        width: 90%;
+        margin: 55px auto;
+        padding: 0;
+    }
+
+    #texto-coleccion {
+        min-height: auto;
+        padding: 28px 23px;
+        gap: 20px;
+    }
+
+    #texto-coleccion h2 {
+        margin: 0;
+        font-size: clamp(30px, 8vw, 40px);
+    }
+
+    #texto-coleccion p {
+        margin: 0;
+        font-size: 16px;
+    }
+
+    #texto-coleccion > a {
+        margin-top: 5px;
+    }
+
+    #productos-coleccion {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .productos-coleccion > img,
+    .productos-coleccion picture img {
+        height: 170px;
+    }
+
+    .info-producto-index {
+        padding: 18px 14px;
+    }
+
+    .info-producto-index h3 {
+        font-size: 17px;
+    }
+
+    .precio-index {
+        font-size: 16px;
+    }
+
+    /* Venezuela */
+    #venezuela {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        width: 90%;
+        min-height: 0;
+        margin: 60px auto;
+        padding: 38px 22px 30px;
+
+        gap: 25px;
+        border-radius: 30px;
+    }
+
+    #venezuela #texto {
+        width: 100%;
+        padding: 0;
+        text-align: left;
+    }
+
+    #venezuela #texto h2 {
+        margin: 0 0 20px;
+        font-size: clamp(27px, 6vw, 36px);
+        line-height: 1.2;
+    }
+
+    #venezuela #texto p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.55;
+    }
+
+    #venezuela #imagen {
+        width: 100%;
+        padding: 5px 0;
+    }
+
+    #venezuela #imagen img {
+        width: 85px;
+        max-height: 95px;
+    }
+
+    #venezuela #foto-cafe {
+        width: 100%;
+        height: auto;
+        border-radius: 28px;
+    }
+
+    #venezuela #foto-cafe img {
+        width: 100%;
+        height: 250px;
+        border-radius: 28px;
+        object-fit: cover;
+    }
+
+    /* Carrusel */
+    #nuevos {
+        padding: 55px 0;
+    }
+
+    #titulo-nuevo {
+        margin-bottom: 30px;
+    }
+
+    #titulo-nuevo h2 {
+        font-size: clamp(30px, 8vw, 42px);
+    }
+
+    #carrusel-nuevos {
+        padding: 15px 42px 40px;
+    }
+
+    #carrusel-nuevos .producto-carrusel img {
+        max-height: 350px;
+    }
+
+    #carrusel-nuevos .carousel-control-prev,
+    #carrusel-nuevos .carousel-control-next {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* Ofrecemos e Ideas */
+    #ofrecemos,
+    #Ideas {
+        width: 90%;
+        max-width: 500px;
+        margin: 60px auto;
+        padding: 35px 22px;
+        border-radius: 30px;
+        text-align: center;
+    }
+
+    #ofrecemos ul,
+    #Ideas ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    #ofrecemos li,
+    #Ideas li {
+        width: 100%;
+        max-width: 100%;
+        padding: 8px 5px;
+
+        font-family: "Lato", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        text-align: center;
+    }
+
+    #ofrecemos li::before,
+    #Ideas li::before {
+        margin-bottom: 12px;
+        color: var(--eter-rosa);
+        font-size: 28px;
+    }
+
+    /* Newsletter */
+    #newsletter {
+        padding: 50px 6%;
+        gap: 25px;
+    }
+
+    #newsletter-texto h2 {
+        font-size: clamp(30px, 8vw, 42px);
+    }
+
+    #newsletter-texto p {
+        font-size: 17px;
+    }
+
+    #newsletter-contacto {
+        padding: 28px 22px;
+    }
+
+    /* Footer */
+    footer {
+        padding: 50px 7%;
+        gap: 28px;
+    }
+
+    footer div {
+        flex: 1 1 140px;
+        min-width: 0;
+    }
+
+    /* Colecciones */
+    #banner-colecciones {
+        height: 650px;
+        min-height: 0;
+    }
+
+    #banner-colecciones h1,
+    #banner-colecciones h2 {
+        font-size: clamp(36px, 9vw, 48px);
+    }
+
+    #banner-colecciones p {
+        font-size: 16px;
+    }
+
+    .varios-filtros {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+
+        width: 90%;
+        margin: 30px auto 45px;
+        padding: 25px 20px;
+    }
+
+    .varios-filtros > div {
+        width: 100%;
+    }
+
+    .varios-filtros select {
+        width: 100%;
+    }
+
+    #colecciones {
+        width: 90%;
+        margin: 50px auto;
+    }
+
+    #colecciones h2 {
+        margin-bottom: 30px;
+        font-size: 32px;
+    }
+
+    .varios-productos {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        width: 100%;
+    }
+
+    .producto {
+        width: 100%;
+    }
+
+    .producto picture img,
+    .producto > img {
+        height: 280px;
+    }
+
+    .producto-info {
+        padding: 22px 20px;
+    }
+
+    .producto-info h3 {
+        font-size: 22px;
+    }
+
+    .producto-precio {
+        padding: 22px 8px;
+    }
+
+    .precio {
+        font-size: 23px;
+    }
+
+    .btn-comprar {
+        width: 80%;
+        max-width: 250px;
+        align-self: center;
+    }
+
+    /* Nosotros: historia */
+    #historia .contenedor {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 28px;
+        width: 90%;
+    }
+
+    .historia-texto {
+        width: 100%;
+    }
+
+    .historia-texto h2 {
+        margin-top: 25px;
+        margin-bottom: 18px;
+        font-size: clamp(2.2rem, 9vw, 3rem);
+        line-height: 1.08;
+    }
+
+    .historia-texto p {
+        width: 100%;
+        font-size: 17px;
+        line-height: 1.65;
+    }
+
+    .historia-galeria {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+
+        width: 100%;
+        padding: 8px 4px 18px;
+    }
+
+    .historia-galeria img {
+        display: block;
+        width: 100%;
+        height: clamp(210px, 62vw, 290px);
+        min-width: 0;
+        padding: 8px;
+
+        background: #F8F2EC;
+        object-fit: cover;
+        object-position: center;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .10);
+    }
+
+    .historia-galeria img:first-child {
+        transform: rotate(-3deg);
+    }
+
+    .historia-galeria img:last-child {
+        transform: rotate(3deg);
+    }
+
+    /* Historia extendida */
+    #historia-extendida {
+        margin: 65px auto;
+    }
+
+    .historia-extendida-contenido {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 25px;
+    }
+
+    .historia-extendida-texto,
+    .historia-extendida-imagen {
+        width: 100%;
+    }
+
+    .historia-extendida-texto h2 {
+        font-size: 34px;
+    }
+
+    .historia-extendida-texto p {
+        font-size: 16px;
+    }
+
+    .historia-extendida-imagen img {
+        height: 350px;
+        border-radius: 25px;
+    }
+
+    /* Esencia */
+    #esencia {
+        width: 100%;
+        margin: 60px auto;
+        padding: 45px 20px;
+        overflow: hidden;
+    }
+
+    #esencia .titulo {
+        width: 100%;
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    #esencia .titulo h2 {
+        margin-bottom: 20px;
+        font-size: clamp(32px, 9vw, 42px);
+        line-height: 1.2;
+    }
+
+    #esencia .titulo p {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0;
+
+        font-size: 16px;
+        line-height: 1.6;
+        text-align: center;
+        overflow-wrap: break-word;
+    }
+
+    #valores {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+
+        width: 100%;
+        margin: 35px auto 0;
+    }
+
+    #valores article {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    #valores h3 {
+        margin-bottom: 12px;
+        font-size: 23px;
+    }
+
+    #valores p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    /* Hecho en Venezuela */
+    #hecho {
+        flex-direction: column;
+        align-items: center;
+
+        width: calc(100% - 32px);
+        max-width: 480px;
+        margin: 55px auto;
+        padding: 0;
+
+        background: var(--eter-marron);
+        border-radius: 28px;
+    }
+
+    #hecho #texto-hecho {
+        width: 100%;
+        padding: 35px 24px 30px;
+        color: var(--eter-crema);
+        text-align: center;
+    }
+
+    #hecho #texto-hecho h2 {
+        margin-bottom: 20px;
+        font-size: clamp(28px, 8vw, 36px);
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    #hecho #texto-hecho p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.7;
+        text-align: center;
+    }
+
+    #hecho #texto-hecho a {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 13px 25px;
+
+        background: var(--eter-beige);
+        color: var(--eter-marron);
+
+        border-radius: 30px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    #hecho #imagen-hecho {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    #hecho #imagen-hecho picture {
+        display: block;
+        width: 100%;
+    }
+
+    #hecho #imagen-hecho img {
+        display: block;
+        width: 100%;
+        height: 250px;
+        margin: 0;
+
+        object-fit: cover;
+        object-position: center;
+        border-radius: 0;
+    }
+
+    /* Frase */
+    #frase {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 25px;
+
+        width: 90%;
+        max-width: 100%;
+        margin: 65px auto;
+        padding: 0;
+    }
+
+    .frase-texto {
+        width: 100%;
+        max-width: 100%;
+        text-align: left;
+    }
+
+    .frase-texto h2 {
+        max-width: 100%;
+        margin: 0 0 20px;
+        font-size: clamp(34px, 9vw, 46px);
+        line-height: 1.15;
+    }
+
+    .frase-texto p {
+        width: 100%;
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    #frase img {
+        display: block;
+        width: 100%;
+        height: 350px;
+        max-height: 350px;
+        margin: 0;
+
+        object-fit: cover;
+        border-radius: 25px;
+    }
+
+    /* Diferentes */
+    #diferentes {
+        width: calc(100% - 32px);
+        max-width: 480px;
+        margin: 55px auto;
+        padding: 0;
+    }
+
+    #diferentes > h2 {
+        margin-bottom: 30px;
+        padding: 0 5px;
+        font-size: 32px;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    #diferentes .cards {
+        flex-direction: column;
+        gap: 22px;
+        width: 100%;
+    }
+
+    #diferentes .card {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+
+        background: #E2CCB8;
+        border-radius: 25px;
+    }
+
+    #diferentes .card img {
+        height: 220px;
+        object-position: center;
+    }
+
+    #diferentes .card h3 {
+        margin: 0;
+        padding: 22px 20px 10px;
+        font-size: 21px;
+        line-height: 1.3;
+    }
+
+    #diferentes .card p {
+        margin: 0;
+        padding: 0 20px 25px;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    #diferentes .card:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   26. TELÉFONOS PEQUEÑOS — HASTA 380 PX
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .eter-navbar {
+        width: 92%;
+        left: 4%;
+        padding: 0 14px;
+    }
+
+    .eter-navbar .eter-logo img {
+        width: 50px;
+    }
+
+    #texto-banner h1,
+    #texto-banner h2 {
+        font-size: 35px;
+    }
+
+    #productos-coleccion {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .productos-coleccion > img,
+    .productos-coleccion picture img {
+        height: 220px;
+    }
+
+    #carrusel-nuevos {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    #carrusel-nuevos .carousel-control-prev,
+    #carrusel-nuevos .carousel-control-next {
+        top: 45%;
+    }
+
+    #venezuela {
+        padding: 30px 18px;
+        gap: 20px;
+    }
+
+    #venezuela #texto h2 {
+        font-size: 27px;
+    }
+
+    #venezuela #texto p {
+        font-size: 16px;
+    }
+
+    #venezuela #imagen img {
+        width: 72px;
+    }
+
+    #venezuela #foto-cafe img {
+        height: 215px;
+    }
+
+    .varios-filtros {
+        padding: 22px 16px;
+    }
+
+    .producto picture img,
+    .producto > img {
+        height: 240px;
+    }
+
+    .historia-galeria {
+        gap: 12px;
+    }
+
+    .historia-galeria img {
+        height: 205px;
+        padding: 6px;
+    }
+
+    .historia-texto p {
+        font-size: 17px;
+    }
+
+    .frase-texto h2 {
+        font-size: 34px;
+    }
+
+    .frase-texto p {
+        font-size: 16px;
+    }
+
+    #frase img {
+        height: 280px;
+    }
+
+    #hecho #texto-hecho {
+        padding: 30px 18px 25px;
+    }
+
+    #hecho #texto-hecho h2 {
+        font-size: 27px;
+    }
+
+    #hecho #texto-hecho p {
+        font-size: 15px;
+    }
+
+    #hecho #imagen-hecho img {
+        height: 215px;
+    }
+
+    #diferentes > h2 {
+        font-size: 28px;
+    }
+
+    #diferentes .card img {
+        height: 190px;
+    }
+
+    #diferentes .card h3 {
+        padding: 20px 18px 10px;
+        font-size: 19px;
+    }
+
+    #diferentes .card p {
+        padding: 0 18px 22px;
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================================
+   27. ACCESIBILIDAD — REDUCIR MOVIMIENTO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+@media (min-width: 992px) {
+    #texto-banner { padding-top: 60px; }
+    #texto-banner h1 { font-size: 58px; max-width: 760px; margin-bottom: 22px; }
+    #texto-banner p { margin-bottom: 28px; }
+}

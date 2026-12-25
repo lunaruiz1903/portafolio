@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ÉTER | Colecciones</title>
+
+    <!-- Bootstrap -->
+    <link href="../lib/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Estilos de ÉTER -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+
+    <!-- Iconos -->
+    <link rel="stylesheet"
+          href="../lib/css/all.min.css">
+</head>
+
+<body>
+
+<div id="contenedor">
+
+    <!-- HEADER Y NAVBAR -->
+    <header>
+
+        <nav class="navbar navbar-expand-lg eter-navbar"
+             aria-label="Navegación principal">
+
+            <div class="container-fluid">
+
+                <a class="navbar-brand eter-logo"
+                   href="../index.html"
+                   aria-label="ÉTER, volver al inicio">
+
+                    <img src="../img/logo-p.webp"
+                         alt="Logo de ÉTER pijamas venezolanas">
+                </a>
+
+                <button class="navbar-toggler eter-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarEter"
+                        aria-controls="navbarEter"
+                        aria-expanded="false"
+                        aria-label="Abrir menú">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarEter">
+
+                    <ul class="navbar-nav ms-auto eter-links">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="../index.html">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link active"
+                               href="coleccion.html"
+                               aria-current="page">
+                                Colección
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="nosotros.html">
+                                Nosotros
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        
+        <section id="banner-colecciones">
+
+            <div class="imagen-banner">
+
+                <picture>
+                    <source media="(max-width: 575px)"
+                            srcset="../img/nosotros-mobile-p.webp">
+
+                    <source media="(min-width: 576px) and (max-width: 991px)"
+                            srcset="../img/nosotros-tablet-p.webp">
+
+                    <source media="(min-width: 992px)"
+                            srcset="../img/nosotros-p.webp">
+
+                    <img src="../img/nosotros-p.webp"
+                         alt="Modelo usando una pijama de ÉTER">
+                </picture>
+
+            </div>
+
+            <div class="contenido-banner">
+
+                <h1>NUESTRAS COLECCIONES</h1>
+
+                <p>
+                    Inspiradas en la belleza de Venezuela.
+                    Diseños únicos para acompañarte en tus mejores momentos.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <div class="varios-filtros container">
+
+            <div class="filtro">
+
+                <label for="filtro-categoria">
+                    <strong>Filtrar por:</strong>
+                </label>
+
+                <select id="filtro-categoria" class="form-select">
+
+                    <option value="todas">Todas las colecciones</option>
+                    <option value="naturaleza">Naturaleza</option>
+                    <option value="estampados">Estampados</option>
+                    <option value="floral">Floral</option>
+
+                </select>
+
+            </div>
+
+            <div class="orden">
+
+                <label for="orden-productos">
+                    <strong>Ordenar por:</strong>
+                </label>
+
+                <select id="orden-productos" class="form-select">
+
+                    <option value="original">Orden original</option>
+                    <option value="nombre">Nombre A-Z</option>
+                    <option value="precio-menor">Precio: menor a mayor</option>
+                    <option value="precio-mayor">Precio: mayor a menor</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- COLECCIONES -->
+        <section id="colecciones" class="container">
+
+            <h2>Nuestras colecciones</h2>
+
+            <div class="varios-productos" id="lista-productos">
+
+
+                <!-- LOS ROQUES -->
+                <article class="producto"
+                         data-producto="Los Roques"
+                         data-categoria="naturaleza"
+                         data-precio="45000"
+                         data-orden="1">
+
+                    <picture>
+                        <source media="(max-width: 575px)"
+                                srcset="../img/roques-mobile-p.webp">
+
+                        <source media="(min-width: 576px) and (max-width: 991px)"
+                                srcset="../img/roques-tablet-p.webp">
+
+                        <source media="(min-width: 992px)"
+                                srcset="../img/roques-p.webp">
+
+                        <img src="../img/roques-p.webp"
+                             alt="Pijama de la colección Los Roques"
+                             loading="lazy">
+                    </picture>
+
+                    <div class="producto-info">
+
+                        <span class="categoria-producto">Naturaleza</span>
+
+                        <h3>Los Roques</h3>
+
+                        <p>
+                            Corales, estrellas de mar y olas que te
+                            transportan a aguas cristalinas.
+                        </p>
+
+                        <div class="producto-precio">
+
+                            <span class="precio">$45.000</span>
+
+                            <button class="btn-guardar"
+                                    type="button"
+                                    aria-label="Guardar Los Roques"
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                        <a class="btn-comprar"
+                           href="https://wa.me/5491171135716?text=Hola%2C%20quiero%20comprar%20Los%20Roques."
+                           target="_blank"
+                           rel="noopener">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Comprar
+
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- ANDES -->
+                <article class="producto"
+                         data-producto="Andes"
+                         data-categoria="naturaleza"
+                         data-precio="45000"
+                         data-orden="2">
+
+                    <picture>
+                        <source media="(max-width: 575px)"
+                                srcset="../img/andes-mobile-p.webp">
+
+                        <source media="(min-width: 576px) and (max-width: 991px)"
+                                srcset="../img/andes-p.webp">
+
+                        <source media="(min-width: 992px)"
+                                srcset="../img/andes-p.webp">
+
+                        <img src="../img/andes-p.webp"
+                             alt="Pijama de la colección Andes"
+                             loading="lazy">
+                    </picture>
+
+                    <div class="producto-info">
+
+                        <span class="categoria-producto">Naturaleza</span>
+
+                        <h3>Andes</h3>
+
+                        <p>
+                            Frailejones, montañas y constelaciones
+                            que inspiran grandeza.
+                        </p>
+
+                        <div class="producto-precio">
+
+                            <span class="precio">$45.000</span>
+
+                            <button class="btn-guardar"
+                                    type="button"
+                                    aria-label="Guardar Andes"
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                        <a class="btn-comprar"
+                           href="https://wa.me/5491171135716?text=Hola%2C%20quiero%20comprar%20Andes."
+                           target="_blank"
+                           rel="noopener">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Comprar
+
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- CACAO -->
+                <article class="producto"
+                         data-producto="Cacao"
+                         data-categoria="naturaleza"
+                         data-precio="45000"
+                         data-orden="3">
+
+                    <picture>
+                        <source media="(max-width: 575px)"
+                                srcset="../img/cacao-mobile-p.webp">
+
+                        <source media="(min-width: 576px) and (max-width: 991px)"
+                                srcset="../img/cacao-tablet-p.webp">
+
+                        <source media="(min-width: 992px)"
+                                srcset="../img/cacaos-p.webp">
+
+                        <img src="../img/cacaos-p.webp"
+                             alt="Pijama de la colección Cacao"
+                             loading="lazy">
+                    </picture>
+
+                    <div class="producto-info">
+
+                        <span class="categoria-producto">Naturaleza</span>
+
+                        <h3>Cacao</h3>
+
+                        <p>
+                            Granos de cacao y ramas botánicas
+                            que evocan nuestra tierra.
+                        </p>
+
+                        <div class="producto-precio">
+
+                            <span class="precio">$45.000</span>
+
+                            <button class="btn-guardar"
+                                    type="button"
+                                    aria-label="Guardar Cacao"
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                        <a class="btn-comprar"
+                           href="https://wa.me/5491171135716?text=Hola%2C%20quiero%20comprar%20Cacao."
+                           target="_blank"
+                           rel="noopener">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Comprar
+
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- GUACAMAYA -->
+                <article class="producto"
+                         data-producto="Guacamaya"
+                         data-categoria="estampados"
+                         data-precio="45000"
+                         data-orden="4">
+
+                    <picture>
+                        <source media="(max-width: 575px)"
+                                srcset="../img/guacamaya-mobile-j.webp">
+
+                        <source media="(min-width: 576px) and (max-width: 991px)"
+                                srcset="../img/guacamaya-tablet-j.webp">
+
+                        <source media="(min-width: 992px)"
+                                srcset="../img/guacamaya-j.webp">
+
+                        <img src="../img/guacamaya-j.webp"
+                             alt="Pijama de la colección Guacamaya"
+                             loading="lazy">
+                    </picture>
+
+                    <div class="producto-info">
+
+                        <span class="categoria-producto">Estampados</span>
+
+                        <h3>Guacamaya</h3>
+
+                        <p>
+                            Plumas estilizadas y colores tierra
+                            que celebran nuestra tradición.
+                        </p>
+
+                        <div class="producto-precio">
+
+                            <span class="precio">$45.000</span>
+
+                            <button class="btn-guardar"
+                                    type="button"
+                                    aria-label="Guardar Guacamaya"
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                        <a class="btn-comprar"
+                           href="https://wa.me/5491171135716?text=Hola%2C%20quiero%20comprar%20Guacamaya."
+                           target="_blank"
+                           rel="noopener">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Comprar
+
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- AGUACATE -->
+                <article class="producto"
+                         data-producto="Aguacate"
+                         data-categoria="estampados"
+                         data-precio="45000"
+                         data-orden="5">
+
+                    <picture>
+                        <source media="(max-width: 575px)"
+                                srcset="../img/aguacate-mobile-j.webp">
+
+                        <source media="(min-width: 576px) and (max-width: 991px)"
+                                srcset="../img/aguacate-tablet-j.webp">
+
+                        <source media="(min-width: 992px)"
+                                srcset="../img/aguacate-j.webp">
+
+                        <img src="../img/aguacate-j.webp"
+                             alt="Pijama de la colección Aguacate"
+                             loading="lazy">
+                    </picture>
+
+                    <div class="producto-info">
+
+                        <span class="categoria-producto">Estampados</span>
+
+                        <h3>Aguacate</h3>
+
+                        <p>
+                            Estampado inspirado en el aguacate,
+                            simple, fresco y nuestro.
+                        </p>
+
+                        <div class="producto-precio">
+
+                            <span class="precio">$45.000</span>
+
+                            <button class="btn-guardar"
+                                    type="button"
+                                    aria-label="Guardar Aguacate"
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                        <a class="btn-comprar"
+                           href="https://wa.me/5491171135716?text=Hola%2C%20quiero%20comprar%20Aguacate."
+                           target="_blank"
+                           rel="noopener">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Comprar
+
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- AREPA -->
+                <article class="producto"
+                         data-producto="Arepa"
+                         data-categoria="estampados"
+                         data-precio="45000"
+                         data-orden="6">
+
+                    <picture>
+                        <source media="(max-width: 575px)"
+                                srcset="../img/arepa-mobile-p.webp">
+
+                        <source media="(min-width: 576px) and (max-width: 991px)"
+                                srcset="../img/arepa-tablet-p.webp">
+
+                        <source media="(min-width: 992px)"
+                                srcset="../img/arepa-p.webp">
+
+                        <img src="../img/arepa-p.webp"
+                             alt="Pijama de la colección Arepa"
+                             loading="lazy">
+                    </picture>
+
+                    <div class="producto-info">
+
+                        <span class="categoria-producto">Estampados</span>
+
+                        <h3>Arepa</h3>
+
+                        <p>
+                            Ilustraciones minimalistas de arepas
+                            y café para los amantes de lo nuestro.
+                        </p>
+
+                        <div class="producto-precio">
+
+                            <span class="precio">$45.000</span>
+
+                            <button class="btn-guardar"
+                                    type="button"
+                                    aria-label="Guardar Arepa"
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                        <a class="btn-comprar"
+                           href="https://wa.me/5491171135716?text=Hola%2C%20quiero%20comprar%20Arepa."
+                           target="_blank"
+                           rel="noopener">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Comprar
+
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- MARGARITA -->
+                <article class="producto"
+                         data-producto="Margarita"
+                         data-categoria="floral"
+                         data-precio="45000"
+                         data-orden="7">
+
+                    <picture>
+                        <source media="(max-width: 575px)"
+                                srcset="../img/margarita-mobile-p.webp">
+
+                        <source media="(min-width: 576px) and (max-width: 991px)"
+                                srcset="../img/margarita-tablet-p.webp">
+
+                        <source media="(min-width: 992px)"
+                                srcset="../img/margarita-p.webp">
+
+                        <img src="../img/margarita-p.webp"
+                             alt="Pijama de la colección Margarita"
+                             loading="lazy">
+                    </picture>
+
+                    <div class="producto-info">
+
+                        <span class="categoria-producto">Floral</span>
+
+                        <h3>Margarita</h3>
+
+                        <p>
+                            Flores tropicales y tonos suaves
+                            inspirados en la isla.
+                        </p>
+
+                        <div class="producto-precio">
+
+                            <span class="precio">$45.000</span>
+
+                            <button class="btn-guardar"
+                                    type="button"
+                                    aria-label="Guardar Margarita"
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                        <a class="btn-comprar"
+                           href="https://wa.me/5491171135716?text=Hola%2C%20quiero%20comprar%20Margarita."
+                           target="_blank"
+                           rel="noopener">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Comprar
+
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- CANAIMA -->
+                <article class="producto"
+                         data-producto="Canaima"
+                         data-categoria="naturaleza"
+                         data-precio="45000"
+                         data-orden="8">
+
+                    <picture>
+                        <source media="(max-width: 575px)"
+                                srcset="../img/canaima-mobile-p.webp">
+
+                        <source media="(min-width: 576px) and (max-width: 991px)"
+                                srcset="../img/canaima-tablet-p.webp">
+
+                        <source media="(min-width: 992px)"
+                                srcset="../img/canaima-p.webp">
+
+                        <img src="../img/canaima-p.webp"
+                             alt="Pijama de la colección Canaima"
+                             loading="lazy">
+                    </picture>
+
+                    <div class="producto-info">
+
+                        <span class="categoria-producto">Naturaleza</span>
+
+                        <h3>Canaima</h3>
+
+                        <p>
+                            Paisajes y formas naturales
+                            inspirados en nuestra tierra.
+                        </p>
+
+                        <div class="producto-precio">
+
+                            <span class="precio">$45.000</span>
+
+                            <button class="btn-guardar"
+                                    type="button"
+                                    aria-label="Guardar Canaima"
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                        <a class="btn-comprar"
+                           href="https://wa.me/5491171135716?text=Hola%2C%20quiero%20comprar%20Canaima."
+                           target="_blank"
+                           rel="noopener">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Comprar
+
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- ORQUÍDEA -->
+                <article class="producto"
+                         data-producto="Orquídea"
+                         data-categoria="floral"
+                         data-precio="45000"
+                         data-orden="9">
+
+                    <picture>
+                        <source media="(max-width: 575px)"
+                                srcset="../img/orquidea-mobile-p.webp">
+
+                        <source media="(min-width: 576px) and (max-width: 991px)"
+                                srcset="../img/orquidea-tablet-p.webp">
+
+                        <source media="(min-width: 992px)"
+                                srcset="../img/orquidea-p.webp">
+
+                        <img src="../img/orquidea-p.webp"
+                             alt="Pijama de la colección Orquídea"
+                             loading="lazy">
+                    </picture>
+
+                    <div class="producto-info">
+
+                        <span class="categoria-producto">Floral</span>
+
+                        <h3>Orquídea</h3>
+
+                        <p>
+                            Un diseño floral inspirado
+                            en la belleza de nuestra flor nacional.
+                        </p>
+
+                        <div class="producto-precio">
+
+                            <span class="precio">$45.000</span>
+
+                            <button class="btn-guardar"
+                                    type="button"
+                                    aria-label="Guardar Orquídea"
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+                        <a class="btn-comprar"
+                           href="https://wa.me/5491171135716?text=Hola%2C%20quiero%20comprar%20Orqu%C3%ADdea."
+                           target="_blank"
+                           rel="noopener">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Comprar
+
+                        </a>
+
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- BENEFICIOS -->
+        <section id="Ideas">
+<h2 class="visually-hidden">Ideas</h2>
+
+
+            <ul>
+                <li>Telas suaves y transpirables</li>
+                <li>Hecho en Venezuela</li>
+                <li>Envíos a todo el país</li>
+                <li>Cambios fáciles y sin complicaciones</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-marca">
+
+            <h2>ÉTER</h2>
+
+            <p>
+                Más que pijamas,
+                momentos que se quedan.
+            </p>
+
+        </div>
+
+
+        <div>
+            <h3>Colección</h3>
+
+            <ul>
+                <li><a href="coleccion.html">Mujer</a></li>
+                <li><a href="coleccion.html">Colecciones</a></li>
+            </ul>
+        </div>
+
+
+        <div>
+            <h3>Ayuda</h3>
+
+            <ul>
+                <li>Preguntas frecuentes</li>
+                <li>Cambios y devoluciones</li>
+            </ul>
+        </div>
+
+
+        <div>
+            <h3>Nosotros</h3>
+
+            <ul>
+                <li><a href="nosotros.html">Nuestra historia</a></li>
+            </ul>
+        </div>
+
+
+        <div>
+            <h3>Seguinos</h3>
+
+            <ul id="redes-sociales">
+
+                <li>
+                    <a href="https://www.instagram.com/eter.pijamas/"
+                       target="_blank"
+                       rel="noopener"
+                       aria-label="Instagram de ÉTER">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.facebook.com/eter.pijamas"
+                       target="_blank"
+                       rel="noopener"
+                       aria-label="Facebook de ÉTER">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://wa.me/5491171135716"
+                       target="_blank"
+                       rel="noopener"
+                       aria-label="WhatsApp de ÉTER">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT DE BOOTSTRAP -->
+<script src="../lib/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- JAVASCRIPT: FILTROS, ORDEN Y FAVORITOS -->
+<script>
+
+    const filtroCategoria = document.querySelector("#filtro-categoria");
+    const ordenProductos = document.querySelector("#orden-productos");
+    const contenedorProductos = document.querySelector("#lista-productos");
+
+    const productos = Array.from(
+        contenedorProductos.querySelectorAll(".producto")
+    );
+
+    function actualizarColeccion() {
+
+        const categoriaSeleccionada = filtroCategoria.value;
+        const ordenSeleccionado = ordenProductos.value;
+
+      
+        const productosFiltrados = productos.filter(function(producto) {
+
+            const categoria = producto.dataset.categoria;
+
+            return categoriaSeleccionada === "todas" ||
+                   categoria === categoriaSeleccionada;
+
+        });
+
+      
+        if (ordenSeleccionado === "nombre") {
+
+            productosFiltrados.sort(function(a, b) {
+
+                return a.dataset.producto.localeCompare(
+                    b.dataset.producto,
+                    "es"
+                );
+
+            });
+
+        } else if (ordenSeleccionado === "precio-menor") {
+
+            productosFiltrados.sort(function(a, b) {
+
+                return Number(a.dataset.precio) -
+                       Number(b.dataset.precio);
+
+            });
+
+        } else if (ordenSeleccionado === "precio-mayor") {
+
+            productosFiltrados.sort(function(a, b) {
+
+                return Number(b.dataset.precio) -
+                       Number(a.dataset.precio);
+
+            });
+
+        } else {
+
+          
+            productosFiltrados.sort(function(a, b) {
+
+                return Number(a.dataset.orden) -
+                       Number(b.dataset.orden);
+
+            });
+
+        }
+
+       
+        productos.forEach(function(producto) {
+
+            producto.style.display =
+                productosFiltrados.includes(producto) ? "" : "none";
+
+        });
+
+        // COLOCAR LOS PRODUCTOS EN EL ORDEN SELECCIONADO
+        productosFiltrados.forEach(function(producto) {
+
+            contenedorProductos.appendChild(producto);
+
+        });
+
+    }
+
+    
+    filtroCategoria.addEventListener("change", actualizarColeccion);
+    ordenProductos.addEventListener("change", actualizarColeccion);
+
+
+
+    document.querySelectorAll(".btn-guardar").forEach(function(boton) {
+
+        boton.addEventListener("click", function() {
+
+            const guardado =
+                boton.getAttribute("aria-pressed") === "true";
+
+            const nuevoEstado = !guardado;
+
+            boton.setAttribute("aria-pressed", String(nuevoEstado));
+
+            const icono = boton.querySelector("i");
+
+            if (nuevoEstado) {
+
+                icono.classList.remove("fa-regular");
+                icono.classList.add("fa-solid");
+
+            } else {
+
+                icono.classList.remove("fa-solid");
+                icono.classList.add("fa-regular");
+
+            }
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

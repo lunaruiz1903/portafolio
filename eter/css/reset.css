@@ -1,0 +1,31 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+    font-family: "CastoroTitling-Regular", serif;
+    color: #3d2b1f;
+    line-height: 1.6;
+    background-color: #DBCBBE;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+#menu{
+    width:1300px;
+    margin:0px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background-color: #DBCBBE;
+}
